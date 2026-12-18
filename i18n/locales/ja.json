@@ -1,9 +1,9 @@
 {
-  "title": "Meshtastic Web Flasher",
+  "title": "SuomenMeshVerkot Flasher",
   "header": "Flasher",
   "description": "Update your Meshtastic device with official firmware, straight from your browser",
   "browser_warning": "お使いのブラウザは WebSerial APIをサポートしていません。完全な機能のためにChromeや Edge などの互換性のあるブラウザに切り替えてください。",
-  "header_title": "Meshtastic Web Flasher",
+  "header_title": "SuomenMeshVerkot Flasher",
   "language": "言語",
   "actions": {
     "connect": "接続",

@@ -7,7 +7,7 @@ import { eventMode } from '~/types/resources'
 export const RELEASE_BASE = 'https://release.meshtastic.org'
 
 // Raw base URL for custom builds repository
-export const CUSTOM_BUILDS_RAW_BASE = 'https://raw.githubusercontent.com/tylerpieper/meshtastic-custom-builds/main'
+export const CUSTOM_BUILDS_RAW_BASE = 'https://raw.githubusercontent.com/valzzu/meshtastic-custom-builds/main'
 
 // URL to static web flasher manifest in meshtastic-custom-builds
 export const CUSTOM_MANIFEST_URL = `${CUSTOM_BUILDS_RAW_BASE}/builds/web-flasher-manifest.json`
