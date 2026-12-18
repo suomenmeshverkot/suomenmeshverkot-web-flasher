@@ -42,7 +42,8 @@ jobs:
       - name: Generate static site
         run: pnpm generate
         env:
-          NUXT_APP_BASE_URL: "/${{ github.event.repository.name }}/"
+          # Served from the custom domain root (meshflash.suomenmeshverkot.net)
+          NUXT_APP_BASE_URL: "/"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
