@@ -348,7 +348,7 @@ describe('firmwareStore PR builds', () => {
 
       const url = store.getReleaseFileUrl('firmware-spicy_e22p_i2c-2.8.2.d5f1619.uf2', 'spicy_e22p_i2c')
       expect(url).toBe(
-        'https://raw.githubusercontent.com/tylerpieper/meshtastic-custom-builds/main/builds/alpha-v2.8.2.d5f1619/pr-10531%20-%20Multi%20MQTT/spicy_e22p_i2c/firmware-spicy_e22p_i2c-2.8.2.d5f1619.uf2'
+        'https://raw.githubusercontent.com/valzzu/meshtastic-custom-builds/main/builds/alpha-v2.8.2.d5f1619/pr-10531%20-%20Multi%20MQTT/spicy_e22p_i2c/firmware-spicy_e22p_i2c-2.8.2.d5f1619.uf2'
       )
     })
   })
