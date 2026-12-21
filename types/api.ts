@@ -42,6 +42,7 @@ export interface CustomWebFlasherManifest {
   releases: {
     alpha: FirmwareResource[]
     stable: FirmwareResource[]
+    nightly?: FirmwareResource[]
   }
 }
 

@@ -183,7 +183,28 @@
             </li>
           </ul>
           <div
-            v-if="!store.couldntFetchFirmwareApi && filteredAlpha.length === 0 && filteredStable.length === 0"
+            v-if="!store.couldntFetchFirmwareApi && filteredCustomNightly.length > 0"
+            class="px-4 py-2 text-sm text-cyan-400 font-semibold border-theme-bottom border-theme-top"
+          >
+            {{ $t('firmware.nightly') }}
+          </div>
+          <ul
+            v-if="!store.couldntFetchFirmwareApi && filteredCustomNightly.length > 0"
+            class="py-2 text-sm text-theme-muted"
+            aria-labelledby="dropdownInformationButton"
+          >
+            <li v-for="release in filteredCustomNightly" :key="release.id + release.title">
+              <a
+                href="#"
+                class="block px-4 py-2 hover:text-meshtastic-dark hover:bg-surface-secondary cursor-pointer transition-colors"
+                @click="setSelectedFirmware(release)"
+              >
+                {{ release.title.replace('Meshtastic Firmware ', '') }}
+              </a>
+            </li>
+          </ul>
+          <div
+            v-if="!store.couldntFetchFirmwareApi && filteredAlpha.length === 0 && filteredStable.length === 0 && filteredCustomNightly.length === 0"
             class="px-4 py-3 text-sm text-theme-muted italic text-center"
           >
             No builds available for this board.
@@ -272,6 +293,7 @@ const availableReleases = computed(() => {
 })
 const filteredAlpha = computed(() => availableReleases.value.alpha)
 const filteredStable = computed(() => availableReleases.value.stable)
+const filteredCustomNightly = computed(() => availableReleases.value.nightly)
 
 /**
  * For a board the registry does not mark activelySupported, develop is the only

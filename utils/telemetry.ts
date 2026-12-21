@@ -115,6 +115,7 @@ export function resolveFirmwareChannel(input: {
   nightlyId?: string
   alphaIds?: string[]
   previewIds?: string[]
+  customNightlyIds?: string[]
 }): FirmwareChannel {
   if (input.hasLocalFile) return 'local'
   if (input.firmware?.prBuild) return 'pr'
@@ -123,6 +124,7 @@ export function resolveFirmwareChannel(input: {
   const id = input.firmware?.id
   if (!id) return 'unknown'
   if (input.nightlyId && id === input.nightlyId) return 'nightly'
+  if (input.customNightlyIds?.includes(id)) return 'nightly'
   if (input.previewIds?.includes(id)) return 'preview'
   if (input.alphaIds?.includes(id)) return 'alpha'
   return 'stable'

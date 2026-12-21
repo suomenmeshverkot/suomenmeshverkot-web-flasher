@@ -167,6 +167,10 @@ export const useFirmwareStore = defineStore('firmware', {
       alpha: new Array<FirmwareResource>(),
       previews: previews,
       nightly: new Array<FirmwareResource>(),
+      // Nightly builds from the custom builds manifest. Kept apart from `nightly`
+      // (the upstream develop nightly), which drives the unsupported-board
+      // unlock and is routed to nightly.meshtastic.org.
+      customNightly: new Array<FirmwareResource>(),
       pullRequests: new Array<FirmwareResource>(),
       prFirmware: <FirmwareResource | undefined>undefined,
       prDeepLinkPending: false,
@@ -272,6 +276,7 @@ export const useFirmwareStore = defineStore('firmware', {
         isEventMode: eventMode.enabled,
         nightlyId: nightlyState.id,
         alphaIds: state.alpha.map(f => f.id),
+        customNightlyIds: state.customNightly.map(f => f.id),
         previewIds: state.previews.map(f => f.id),
       })
     },
@@ -322,13 +327,14 @@ export const useFirmwareStore = defineStore('firmware', {
       }
       return true
     },
-    availableForTarget(pioTarget?: string): { stable: FirmwareResource[], alpha: FirmwareResource[] } {
+    availableForTarget(pioTarget?: string): { stable: FirmwareResource[], alpha: FirmwareResource[], nightly: FirmwareResource[] } {
       if (!pioTarget) {
-        return { stable: this.stable, alpha: this.alpha }
+        return { stable: this.stable, alpha: this.alpha, nightly: this.customNightly }
       }
       return {
         stable: this.stable.filter(r => this.isTargetAvailableForFirmware(r, pioTarget)),
         alpha: this.alpha.filter(r => this.isTargetAvailableForFirmware(r, pioTarget)),
+        nightly: this.customNightly.filter(r => this.isTargetAvailableForFirmware(r, pioTarget)),
       }
     },
     async fetchList() {
@@ -348,6 +354,7 @@ export const useFirmwareStore = defineStore('firmware', {
           if (manifest.releases) {
             this.stable = manifest.releases.stable || []
             this.alpha = manifest.releases.alpha || []
+            this.customNightly = manifest.releases.nightly || []
             this.previews = []
             this.nightly = []
             this.pullRequests = []
