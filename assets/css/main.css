@@ -7,46 +7,44 @@
    ======================================== */
 :root,
 :root[data-theme="dark"] {
-  --bg-deep: #05060b;
-  --bg-velvet: #0b0f1a;
-  --bg-ink: #0f1726;
-  --bg-grid: rgba(255, 255, 255, 0.03);
-  --bg-glow-green: rgba(251, 146, 60, 0.10);
-  --bg-glow-blue: rgba(234, 88, 12, 0.06);
-  --text-default: #e5e7eb;
-  --text-muted: #9ca3af;
-  --text-inverse: #1f2937;
+  --bg-deep: #071714;
+  --bg-velvet: #091d19;
+  --bg-ink: #071512;
+  --bg-grid: rgba(196, 232, 214, 0.025);
+  --bg-glow-green: rgba(12, 72, 55, 0.22);
+  --bg-glow-blue: rgba(160, 223, 173, 0.04);
+  --text-default: #edf5f2;
+  --text-muted: #afc1b8;
+  --text-inverse: #071714;
 
   /* Device picker tier colours, shared by each band's heading and its card
-     mark. Declared values, deliberately NOT var(--accent), for two reasons:
-     applyEventTheme() rewrites --accent (and --primary-color, --accent-dark,
-     --accent-glow, --accent-subtle) per event edition, so a tier hue derived
-     from it would drift edition to edition and could land on its neighbour;
-     and in the light theme --accent is #1A9B4A, which is 3.5:1 on the cream
-     modal ground and fails the 4.5:1 a 20px/600 heading needs. */
-  --tier-supported: #fb923c;
+     mark. Declared values, deliberately NOT var(--accent): applyEventTheme()
+     rewrites --accent (and --primary-color, --accent-dark, --accent-glow,
+     --accent-subtle) per event edition, so a tier hue derived from it would
+     drift edition to edition and could land on its neighbour. */
+  --tier-supported: #a0dfad;
   --tier-maker: #7dd3fc;
   --tier-community: #e8a33e;
   
   /* Surface colors */
-  --surface-primary: rgba(39, 39, 42, 0.6);
-  --surface-secondary: rgba(24, 24, 27, 0.8);
-  --surface-card: rgba(39, 39, 42, 0.6);
-  --surface-modal: rgba(39, 39, 42, 0.95);
+  --surface-primary: rgba(18, 44, 38, 0.6);
+  --surface-secondary: rgba(9, 29, 25, 0.8);
+  --surface-card: rgba(18, 44, 38, 0.6);
+  --surface-modal: rgba(14, 36, 31, 0.95);
   
   /* Border colors */
-  --border-default: rgba(255, 255, 255, 0.1);
-  --border-hover: rgba(251, 146, 60, 0.35);
-  --border-accent: rgba(251, 146, 60, 0.18);
+  --border-default: rgba(176, 218, 196, 0.12);
+  --border-hover: rgba(160, 223, 173, 0.35);
+  --border-accent: rgba(160, 223, 173, 0.18);
   
   /* Accent/brand colors */
-  --accent: #fb923c;
-  --accent-dark: #f97316;
-  --accent-glow: rgba(251, 146, 60, 0.3);
-  --accent-subtle: rgba(251, 146, 60, 0.5);
+  --accent: #a0dfad;
+  --accent-dark: #7fcf92;
+  --accent-glow: rgba(160, 223, 173, 0.3);
+  --accent-subtle: rgba(160, 223, 173, 0.5);
   /* Legible text on a solid --accent fill (buttons, badges). Overridden per
      event theme by applyEventTheme() to stay contrast-safe on any accent. */
-  --on-accent: #000000;
+  --on-accent: #071714;
   
   /* Button colors */
   --btn-icon-bg: rgba(255, 255, 255, 0.05);
@@ -57,118 +55,38 @@
   --btn-icon-border-hover: rgba(255, 255, 255, 0.2);
   
   /* Tag colors */
-  --tag-active-bg: rgba(251, 146, 60, 0.2);
-  --tag-active-border: #fb923c;
-  --tag-active-text: #fb923c;
-  --tag-inactive-bg: rgba(39, 39, 42, 0.5);
-  --tag-inactive-border: rgb(63, 63, 70);
-  --tag-inactive-text: rgb(161, 161, 170);
-  --tag-inactive-border-hover: rgb(113, 113, 122);
-  --tag-inactive-text-hover: rgb(212, 212, 216);
-  --tag-inactive-bg-hover: rgba(39, 39, 42, 0.8);
+  --tag-active-bg: rgba(160, 223, 173, 0.2);
+  --tag-active-border: #a0dfad;
+  --tag-active-text: #a0dfad;
+  --tag-inactive-bg: rgba(18, 44, 38, 0.5);
+  --tag-inactive-border: rgb(38, 70, 60);
+  --tag-inactive-text: rgb(159, 182, 172);
+  --tag-inactive-border-hover: rgb(96, 128, 115);
+  --tag-inactive-text-hover: rgb(214, 230, 222);
+  --tag-inactive-bg-hover: rgba(18, 44, 38, 0.8);
   
   /* Device card colors */
-  --device-card-bg: rgba(39, 39, 42, 0.4);
-  --device-card-bg-hover: rgba(39, 39, 42, 0.6);
-  --device-card-border: rgba(63, 63, 70, 0.5);
-  --device-card-border-hover: rgba(251, 146, 60, 0.45);
-  --device-card-shadow-hover: 0 15px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(251, 146, 60, 0.12);
+  --device-card-bg: rgba(18, 44, 38, 0.4);
+  --device-card-bg-hover: rgba(18, 44, 38, 0.6);
+  --device-card-border: rgba(58, 96, 82, 0.5);
+  --device-card-border-hover: rgba(160, 223, 173, 0.45);
+  --device-card-shadow-hover: 0 15px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(160, 223, 173, 0.12);
   
   /* Modal colors */
   --modal-backdrop: rgba(0, 0, 0, 0.3);
-  --modal-bg-start: rgba(39, 39, 42, 0.95);
-  --modal-bg-end: rgba(24, 24, 27, 0.98);
+  --modal-bg-start: rgba(14, 36, 31, 0.95);
+  --modal-bg-end: rgba(7, 23, 20, 0.98);
   --modal-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
   
   /* Flash header colors */
-  --flash-header-bg-start: rgba(39, 39, 42, 0.85);
-  --flash-header-bg-end: rgba(24, 24, 27, 0.95);
-  --flash-header-close-text: rgb(161, 161, 170);
-  --flash-header-close-bg: rgba(39, 39, 42, 0.6);
-  --flash-header-close-border: rgb(63, 63, 70);
+  --flash-header-bg-start: rgba(14, 36, 31, 0.85);
+  --flash-header-bg-end: rgba(7, 23, 20, 0.95);
+  --flash-header-close-text: rgb(159, 182, 172);
+  --flash-header-close-bg: rgba(18, 44, 38, 0.6);
+  --flash-header-close-border: rgb(38, 70, 60);
   
   /* Footer colors */
   --footer-bg: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.3));
-}
-
-/* ========================================
-   Light Theme
-   ======================================== */
-:root[data-theme="light"] {
-  /* Background - warm beige/cream tones matching main site */
-  --bg-deep: #edece8;
-  --bg-velvet: #e8e7e3;
-  --bg-ink: #e3e2de;
-  --bg-grid: rgba(0, 0, 0, 0.02);
-  --bg-glow-green: rgba(249, 115, 22, 0.12);
-  --bg-glow-blue: rgba(234, 88, 12, 0.04);
-  --text-default: #1a1a1a;
-  --text-muted: #4a4a4a;
-  --text-inverse: #ffffff;
-
-  /* Darkened for the cream ground: the dark-theme values sit at 1.7:1 here. */
-  --tier-supported: #c2410c;
-  --tier-maker: #075985;
-  --tier-community: #a16207;
-  
-  /* Surface colors - warm cream whites */
-  --surface-primary: rgba(252, 250, 247, 1);
-  --surface-secondary: rgba(245, 243, 239, 1);
-  --surface-card: rgba(255, 253, 250, 1);
-  --surface-modal: rgba(252, 250, 247, 1);
-  
-  /* Border colors - warm gray tones */
-  --border-default: rgba(0, 0, 0, 0.08);
-  --border-hover: rgba(249, 115, 22, 0.5);
-  --border-accent: rgba(249, 115, 22, 0.3);
-  
-  /* Accent/brand colors - darker orange for better contrast on light bg */
-  --accent: #EA580C;
-  --accent-dark: #C2410C;
-  --accent-glow: rgba(234, 88, 12, 0.2);
-  --accent-subtle: rgba(234, 88, 12, 0.35);
-  
-  /* Button colors - warmer grays */
-  --btn-icon-bg: rgba(0, 0, 0, 0.03);
-  --btn-icon-bg-hover: rgba(0, 0, 0, 0.06);
-  --btn-icon-text: rgba(0, 0, 0, 0.55);
-  --btn-icon-text-hover: #1a1a1a;
-  --btn-icon-border: rgba(0, 0, 0, 0.08);
-  --btn-icon-border-hover: rgba(0, 0, 0, 0.15);
-  
-  /* Tag colors */
-  --tag-active-bg: rgba(251, 146, 60, 0.18);
-  --tag-active-border: #f97316;
-  --tag-active-text: #c2410c;
-  --tag-inactive-bg: rgba(255, 253, 250, 0.9);
-  --tag-inactive-border: rgba(0, 0, 0, 0.1);
-  --tag-inactive-text: #4a4a4a;
-  --tag-inactive-border-hover: rgba(0, 0, 0, 0.18);
-  --tag-inactive-text-hover: #1a1a1a;
-  --tag-inactive-bg-hover: rgba(255, 255, 255, 1);
-  
-  /* Device card colors - warm with soft shadows */
-  --device-card-bg: rgba(255, 253, 250, 1);
-  --device-card-bg-hover: rgba(255, 255, 255, 1);
-  --device-card-border: rgba(0, 0, 0, 0.06);
-  --device-card-border-hover: rgba(249, 115, 22, 0.5);
-  --device-card-shadow-hover: 0 10px 40px rgba(0, 0, 0, 0.08), 0 0 20px rgba(249, 115, 22, 0.12);
-  
-  /* Modal colors - warm cream */
-  --modal-backdrop: rgba(0, 0, 0, 0.25);
-  --modal-bg-start: rgba(252, 250, 247, 1);
-  --modal-bg-end: rgba(245, 243, 239, 1);
-  --modal-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
-  
-  /* Flash header colors */
-  --flash-header-bg-start: rgba(252, 250, 247, 0.95);
-  --flash-header-bg-end: rgba(245, 243, 239, 0.98);
-  --flash-header-close-text: #4a4a4a;
-  --flash-header-close-bg: rgba(0, 0, 0, 0.03);
-  --flash-header-close-border: rgba(0, 0, 0, 0.08);
-  
-  /* Footer colors */
-  --footer-bg: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.02));
 }
 
 /* Mobile-specific improvements */
@@ -245,32 +163,22 @@
     color: var(--accent);
   }
   
-  /* Card icon - darker orange in light mode for visibility */
+  /* Card icon */
   .card-icon {
-    color: #FB923C; /* meshtastic default */
-  }
-  :root[data-theme="light"] .card-icon {
-    color: #EA580C; /* meshtastic-600 for better contrast */
+    color: #A0DFAD; /* meshtastic default */
   }
   
-  /* Step badge text - darker in light mode */
+  /* Step badge text */
   .step-number {
-    color: #FB923C; /* meshtastic default */
+    color: #A0DFAD; /* meshtastic default */
     font-weight: 700;
     font-size: 0.875rem;
   }
-  :root[data-theme="light"] .step-number {
-    color: #EA580C; /* meshtastic-600 */
-  }
   
-  /* Step badge circle - darker border in light mode */
+  /* Step badge circle */
   .step-badge-circle {
-    background: rgba(251, 146, 60, 0.2);
-    border: 1px solid rgba(251, 146, 60, 0.5);
-  }
-  :root[data-theme="light"] .step-badge-circle {
-    background: rgba(234, 88, 12, 0.15);
-    border: 1px solid rgba(234, 88, 12, 0.4);
+    background: rgba(160, 223, 173, 0.2);
+    border: 1px solid rgba(160, 223, 173, 0.5);
   }
   
   /* Theme-aware utility classes to replace inline styles */
@@ -434,11 +342,6 @@
     border: 1px solid var(--border-default);
     backdrop-filter: blur(10px);
   }
-  
-  /* Light mode cards get subtle shadows like main site */
-  :root[data-theme="light"] .card-modern {
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.06);
-  }
 
   .card-modern:hover {
     border-color: var(--border-hover);
@@ -470,11 +373,6 @@
     border: 1px solid var(--border-default);
     backdrop-filter: blur(20px);
     box-shadow: var(--modal-shadow);
-  }
-  
-  /* Light mode modals get cleaner shadows */
-  :root[data-theme="light"] .modal-content {
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1), 0 10px 20px rgba(0, 0, 0, 0.06);
   }
 
   /* Glowing divider */
@@ -528,13 +426,7 @@
     text-align: center;
   }
   .tag-pill-active .tag-pill-count {
-    background: rgba(251, 146, 60, 0.15);
-  }
-  :root[data-theme="light"] .tag-pill-count {
-    background: rgba(0, 0, 0, 0.07);
-  }
-  :root[data-theme="light"] .tag-pill-active .tag-pill-count {
-    background: rgba(194, 65, 12, 0.12);
+    background: rgba(160, 223, 173, 0.15);
   }
 
   /* A filter pill is a control: give it the same lift .btn-primary has, so the
@@ -573,24 +465,6 @@
     box-shadow: 0 0 15px rgba(99, 102, 241, 0.35);
   }
 
-  :root[data-theme="light"] .tag-pill-arch-active {
-    background: rgba(79, 70, 229, 0.9);
-    border-color: rgb(67, 56, 202);
-    color: #ffffff;
-  }
-
-  /* Light mode architecture tags - darker for readability */
-  :root[data-theme="light"] .tag-pill-arch {
-    background: rgba(79, 70, 229, 0.15);
-    border-color: rgba(79, 70, 229, 0.4);
-    color: rgb(67, 56, 202);
-  }
-
-  :root[data-theme="light"] .tag-pill-arch:hover {
-    background: rgba(79, 70, 229, 0.25);
-    border-color: rgb(79, 70, 229);
-  }
-
   /* Device card enhanced */
   .device-card {
     @apply relative rounded-xl overflow-hidden;
@@ -599,11 +473,6 @@
     background: var(--device-card-bg);
     border: 1px solid var(--device-card-border);
     backdrop-filter: blur(4px);
-  }
-  
-  /* Light mode device cards get subtle shadows */
-  :root[data-theme="light"] .device-card {
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.04);
   }
 
   .device-card:hover {
@@ -662,37 +531,27 @@
     border: 1px solid var(--accent-subtle);
   }
 
-  /* Light mode: darker icon background for better visibility */
-  :root[data-theme="light"] .flash-header-icon {
-    background: rgba(234, 88, 12, 0.15);
-    border-color: rgba(234, 88, 12, 0.4);
-  }
-
   /* Theme-aware warning/yellow text */
   .text-warning {
     color: rgb(250, 204, 21); /* yellow-400 */
   }
-  
-  :root[data-theme="light"] .text-warning {
-    color: rgb(161, 98, 7); /* amber-700 for better contrast on light bg */
-  }
-  
-  /* Theme-aware meshtastic orange text - dark in light mode */
+
+  /* Brand green text */
   .text-meshtastic-dark {
-    color: #EA580C;
+    color: #2F7A45;
   }
   
   :root[data-theme="dark"] .text-meshtastic-dark {
-    color: #FB923C;
+    color: #A0DFAD;
   }
   
   /* Theme-aware hover text for dropdown items */
   .hover\:text-meshtastic-dark:hover {
-    color: #EA580C;
+    color: #2F7A45;
   }
   
   :root[data-theme="dark"] .hover\:text-meshtastic-dark:hover {
-    color: #FB923C;
+    color: #A0DFAD;
   }
 
   /* Device card product link - accent hover, theme-aware */
@@ -715,31 +574,16 @@
     background: var(--surface-modal);
     border: 1px solid var(--border-default);
   }
-  
-  :root[data-theme="light"] .serial-toolbar {
-    background: #f5f4f0;
-    border: 1px solid #d1d0c9;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-  }
-  
+
   .serial-toolbar-inner {
     background: linear-gradient(to right, var(--surface-secondary), transparent, var(--surface-secondary));
   }
-  
-  :root[data-theme="light"] .serial-toolbar-inner {
-    background: linear-gradient(to right, rgba(0,0,0,0.02), transparent, rgba(0,0,0,0.02));
-  }
-  
+
   .serial-action-buttons {
     background: var(--surface-secondary);
     border: 1px solid var(--border-default);
   }
-  
-  :root[data-theme="light"] .serial-action-buttons {
-    background: #e8e7e3;
-    border: 1px solid #c8c7c1;
-  }
-  
+
   .serial-action-btn {
     color: var(--text-muted);
   }
@@ -748,16 +592,7 @@
     color: var(--primary-color);
     background: var(--surface-primary);
   }
-  
-  :root[data-theme="light"] .serial-action-btn {
-    color: #5c5b57;
-  }
-  
-  :root[data-theme="light"] .serial-action-btn:hover {
-    color: #EA580C;
-    background: rgba(234, 88, 12, 0.1);
-  }
-  
+
   .serial-disconnect-btn {
     color: var(--text-muted);
     background: var(--surface-secondary);
@@ -768,43 +603,19 @@
     color: #f87171;
     border-color: rgba(248, 113, 113, 0.4);
   }
-  
-  :root[data-theme="light"] .serial-disconnect-btn {
-    color: #5c5b57;
-    background: #e8e7e3;
-    border: 1px solid #c8c7c1;
-  }
-  
-  :root[data-theme="light"] .serial-disconnect-btn:hover {
-    color: #dc2626;
-    border-color: rgba(220, 38, 38, 0.5);
-  }
-  
+
   .serial-terminal-container {
     background: var(--surface-secondary);
     border: 1px solid var(--border-default);
   }
-  
-  :root[data-theme="light"] .serial-terminal-container {
-    background: #f5f4f0;
-    border: 1px solid #d1d0c9;
-  }
-  
+
   .serial-loading-overlay {
     background: var(--surface-modal);
   }
-  
-  :root[data-theme="light"] .serial-loading-overlay {
-    background: rgba(245, 244, 240, 0.9);
-  }
-  
+
   /* Modal backdrop - theme aware */
   .modal-backdrop {
     background: rgba(0, 0, 0, 0.3);
-  }
-  
-  :root[data-theme="light"] .modal-backdrop {
-    background: rgba(0, 0, 0, 0.05);
   }
 
   .flash-header-close {

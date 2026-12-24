@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: [
     './components/**/*.{js,vue,ts}',
     './layouts/**/*.vue',
@@ -14,17 +15,22 @@ export default {
     extend: {
       colors: {
         meshtastic: {
-          DEFAULT: '#FB923C',
-          50: '#FFF7ED',
-          100: '#FFEDD5',
-          200: '#FED7AA',
-          300: '#FDBA74',
-          400: '#FB923C',
-          500: '#F97316',
-          600: '#EA580C',
-          700: '#C2410C',
-          800: '#9A3412',
-          900: '#7C2D12',
+          DEFAULT: '#A0DFAD',
+          50: '#F1FAF3',
+          100: '#E0F5E5',
+          200: '#C8EDD1',
+          300: '#B4E7BF',
+          400: '#A0DFAD',
+          500: '#7FCF92',
+          600: '#5CB873',
+          700: '#3F9A57',
+          800: '#2F7A45',
+          900: '#245F37',
+        },
+        // Flowbite's modal backdrop and dark text use gray-900; tint it to the
+        // SuomenMeshVerkot ground so overlays don't read as navy.
+        gray: {
+          900: '#071714',
         },
         neutral: {
           50: '#F5F6FA',
@@ -73,8 +79,8 @@ export default {
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         glow: {
-          '0%': { boxShadow: '0 0 5px rgba(251, 146, 60, 0.2), 0 0 20px rgba(251, 146, 60, 0.1)' },
-          '100%': { boxShadow: '0 0 10px rgba(251, 146, 60, 0.4), 0 0 40px rgba(251, 146, 60, 0.2)' },
+          '0%': { boxShadow: '0 0 5px rgba(160, 223, 173, 0.2), 0 0 20px rgba(160, 223, 173, 0.1)' },
+          '100%': { boxShadow: '0 0 10px rgba(160, 223, 173, 0.4), 0 0 40px rgba(160, 223, 173, 0.2)' },
         },
         float: {
           '0%, 100%': { transform: 'translateY(0)' },
@@ -82,8 +88,8 @@ export default {
         },
       },
       boxShadow: {
-        'glow': '0 0 20px rgba(251, 146, 60, 0.3)',
-        'glow-lg': '0 0 40px rgba(251, 146, 60, 0.4)',
+        'glow': '0 0 20px rgba(160, 223, 173, 0.3)',
+        'glow-lg': '0 0 40px rgba(160, 223, 173, 0.4)',
         'card': '0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2)',
         'card-hover': '0 20px 40px -15px rgba(0, 0, 0, 0.5)',
       },

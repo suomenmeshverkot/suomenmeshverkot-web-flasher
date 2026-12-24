@@ -7,14 +7,7 @@
     >
       <div class="logo-container">
         <img
-          v-if="themeStore.isDark"
           src="@/assets/img/logo.svg"
-          class="logo-icon"
-          alt="Meshtastic Logo"
-        >
-        <img
-          v-else
-          src="@/assets/img/logo-dark.svg"
           class="logo-icon"
           alt="Meshtastic Logo"
         >
@@ -38,14 +31,7 @@
       <div class="logo-container">
         <div class="logo-glow">
           <img
-            v-if="themeStore.isDark"
             src="@/assets/img/logo.svg"
-            class="logo-icon"
-            alt="Meshtastic Logo"
-          >
-          <img
-            v-else
-            src="@/assets/img/logo-dark.svg"
             class="logo-icon"
             alt="Meshtastic Logo"
           >
@@ -73,14 +59,7 @@
       <div class="logo-container">
         <div class="logo-glow">
           <img
-            v-if="themeStore.isDark"
             src="@/assets/img/logo.svg"
-            class="logo-icon"
-            alt="Meshtastic Logo"
-          >
-          <img
-            v-else
-            src="@/assets/img/logo-dark.svg"
             class="logo-icon"
             alt="Meshtastic Logo"
           >
@@ -108,28 +87,14 @@
       <div class="logo-container">
         <div class="logo-glow">
           <img
-            v-if="themeStore.isDark"
             src="@/assets/img/logo.svg"
-            class="logo-icon"
-            alt="Meshtastic Logo"
-          >
-          <img
-            v-else
-            src="@/assets/img/logo-dark.svg"
             class="logo-icon"
             alt="Meshtastic Logo"
           >
         </div>
         <span class="logo-separator">×</span>
         <img
-          v-if="themeStore.isDark"
           src="@/assets/img/burningmesh.webp"
-          class="logo-icon-event logo-icon-burningmesh"
-          alt="Burning Mesh Logo"
-        >
-        <img
-          v-else
-          src="@/assets/img/burningmesh-dark.webp"
           class="logo-icon-event logo-icon-burningmesh"
           alt="Burning Mesh Logo"
         >
@@ -150,14 +115,7 @@
       <div class="logo-container">
         <div class="logo-glow">
           <img
-            v-if="themeStore.isDark"
             src="@/assets/img/logo.svg"
-            class="logo-icon"
-            alt="Meshtastic Logo"
-          >
-          <img
-            v-else
-            src="@/assets/img/logo-dark.svg"
             class="logo-icon"
             alt="Meshtastic Logo"
           >
@@ -185,14 +143,7 @@
       <div class="logo-container">
         <div class="logo-glow">
           <img
-            v-if="themeStore.isDark"
             src="@/assets/img/logo.svg"
-            class="logo-icon"
-            alt="Meshtastic Logo"
-          >
-          <img
-            v-else
-            src="@/assets/img/logo-dark.svg"
             class="logo-icon"
             alt="Meshtastic Logo"
           >
@@ -246,14 +197,8 @@
             :alt="`${eventMode.eventName} Logo`"
           >
           <img
-            v-else-if="themeStore.isDark"
-            src="@/assets/img/logo.svg"
-            class="logo-icon"
-            alt="Meshtastic Logo"
-          >
-          <img
             v-else
-            src="@/assets/img/logo-dark.svg"
+            src="@/assets/img/logo.svg"
             class="logo-icon"
             alt="Meshtastic Logo"
           >
@@ -284,10 +229,8 @@
 
 <script lang="ts" setup>
 import { vendorCobrandingTag } from '~/types/resources'
-import { useThemeStore } from '~/stores/themeStore'
 import { useEventMode } from '~/composables/useEventMode'
 
-const themeStore = useThemeStore()
 const { eventMode } = useEventMode()
 </script>
 
@@ -377,11 +320,7 @@ const { eventMode } = useEventMode()
   border-radius: 0.5rem;
 }
 
-/* The Open Sauce logo ships white for dark headers; darken to a solid
-   silhouette in light mode so it stays visible on a light background. */
-:root[data-theme="light"] .logo-icon-opensauce {
-  filter: brightness(0);
-}
+/* The Open Sauce logo ships white for dark headers;
 
 @media (min-width: 640px) {
   .logo-icon-event {
@@ -417,9 +356,7 @@ const { eventMode } = useEventMode()
 
 /* The Burning Mesh lockup is the same art the event firmware boots to, wordmark
    and all, so it runs a little larger than the M to keep "BURNING MESH" legible.
-   It ships in two theme-paired cuts (white figure + mint wordmark for the dark
-   header, ink figure + the light theme's green for the cream one) rather than a
-   filter, so the green survives in both. */
+   This is the dark-header cut (white figure + mint wordmark). */
 .logo-icon-burningmesh {
   height: 6rem;
   border-radius: 0;
@@ -439,9 +376,8 @@ const { eventMode } = useEventMode()
 
 /* The FAB26 Boston mark is a round badge with the "26" tab breaking its top-right
    edge, so it runs a little larger than the M to let the badge read. It ships
-   transparent: the navy disc pops on the cream light header and stays distinct
-   from the near-black dark header, while its cream/gold/red interior reads on
-   both — so it needs no filter. */
+   transparent: the navy disc stays distinct from the dark header and its
+   cream/gold/red interior reads on it, so it needs no filter. */
 .logo-icon-fab26 {
   height: 6rem;
   border-radius: 0;
@@ -486,11 +422,6 @@ const { eventMode } = useEventMode()
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
-:root[data-theme="light"] .logo-header-hamvention .logo-title-gradient {
-  color: #fff;
-  -webkit-text-fill-color: #fff;
-}
-
 .logo-separator {
   font-size: 2rem;
   color: var(--text-muted);
@@ -526,15 +457,6 @@ const { eventMode } = useEventMode()
   background-clip: text;
   text-shadow: none;
   filter: drop-shadow(0 2px 10px var(--accent-glow));
-}
-
-:root[data-theme="light"] .logo-title-gradient {
-  background: none;
-  -webkit-background-clip: unset;
-  -webkit-text-fill-color: unset;
-  background-clip: unset;
-  color: #1a1a1a;
-  filter: none;
 }
 
 .logo-tagline {

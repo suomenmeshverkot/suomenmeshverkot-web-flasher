@@ -190,7 +190,6 @@
           </a>
           <EventDetails v-if="!serialMonitorStore.isConnected" />
           <LanguagePicker v-if="!serialMonitorStore.isConnected" />
-          <ThemeSwitcher v-if="!serialMonitorStore.isConnected" />
         </div>
       </template>
     </section>
@@ -300,7 +299,6 @@ import {
 import { useDeviceStore } from './stores/deviceStore'
 import { useFirmwareStore } from './stores/firmwareStore'
 import { useSerialMonitorStore } from './stores/serialMonitorStore'
-import { useThemeStore } from './stores/themeStore'
 import { useToastStore } from './stores/toastStore'
 import { useEventMode } from '~/composables/useEventMode'
 import { withBase } from '~/utils/assetUrl'
@@ -328,7 +326,6 @@ const showSurvey = ref(false)
 const serialMonitorStore = useSerialMonitorStore()
 const firmwareStore = useFirmwareStore()
 const deviceStore = useDeviceStore()
-const themeStore = useThemeStore()
 const toastStore = useToastStore()
 const { eventMode } = useEventMode()
 
@@ -438,12 +435,12 @@ const selectedDeviceImage = computed(() => {
   if (selectedDeviceBadge.value?.isSpicy || selectedDeviceBadge.value?.isSolarXiao) {
     return withBase('/img/devices/seeed_xiao_nrf52_kit.svg')
   }
-  return withBase(getUnknownDeviceIcon(themeStore.isDark))
+  return withBase(getUnknownDeviceIcon())
 })
 
 const onSelectedImageError = (event) => {
   if (event?.target) {
-    event.target.src = withBase(getUnknownDeviceIcon(themeStore.isDark))
+    event.target.src = withBase(getUnknownDeviceIcon())
   }
 }
 
@@ -549,7 +546,6 @@ onMounted(() => {
   initTooltips()
   initDrawers()
   initAccordions()
-  themeStore.initTheme()
 
   // The event edition resolves asynchronously in plugins/eventMode.client.ts,
   // so surveyAvailable can flip after mount — watch rather than read once, or a
@@ -594,14 +590,10 @@ onMounted(() => {
     font-display: swap;
   }
   :root {
-    --bg-color: #1e1f2a;
-    --text-color: #FFFFFF;
-    --primary-color: #FB923C;
-    --secondary-color: #FB923C;
-  }
-  :root[data-theme="light"] {
-    --primary-color: #EA580C;
-    --secondary-color: #EA580C;
+    --bg-color: #071714;
+    --text-color: #edf5f2;
+    --primary-color: #A0DFAD;
+    --secondary-color: #A0DFAD;
   }
   body {
     font-family: 'Atkinson Hyperlegible', 'Lato', system-ui, -apple-system, sans-serif;
@@ -623,31 +615,6 @@ onMounted(() => {
     /* Smooth transition for background change */
     transition: background 1.5s cubic-bezier(0.4, 0, 0.2, 1),
                 color 1.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  }
-
-  /* Light mode konami - use light retro background */
-  :root[data-theme="light"] .konami-code {
-    background: linear-gradient(
-      -45deg,
-      #e8f5e9,
-      #f1f8f1,
-      #eff7ef,
-      #e6f4e6,
-      #e8f2e8,
-      #e8f5e9
-    ) !important;
-    color: #1a3a1a !important;
-  }
-
-  :root[data-theme="light"] .konami-code,
-  :root[data-theme="light"] .konami-code * {
-    color: #1a3a1a !important;
-    text-shadow: none !important;
-  }
-
-  :root[data-theme="light"] .konami-code h2 {
-    color: #0d5f0d !important;
-    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5) !important;
   }
 
   @keyframes konamiGradient {
@@ -690,45 +657,45 @@ onMounted(() => {
 
   /* Neon glow effect on cards in konami mode */
   .konami-code .card-modern {
-    border: 1px solid rgba(251, 146, 60, 0.5) !important;
+    border: 1px solid rgba(160, 223, 173, 0.5) !important;
     box-shadow:
-      0 0 10px rgba(251, 146, 60, 0.3),
-      0 0 20px rgba(251, 146, 60, 0.1),
-      inset 0 0 20px rgba(251, 146, 60, 0.05) !important;
+      0 0 10px rgba(160, 223, 173, 0.3),
+      0 0 20px rgba(160, 223, 173, 0.1),
+      inset 0 0 20px rgba(160, 223, 173, 0.05) !important;
     animation: neonPulse 2s ease-in-out infinite !important;
   }
 
   @keyframes neonPulse {
     0%, 100% {
       box-shadow:
-        0 0 10px rgba(251, 146, 60, 0.3),
-        0 0 20px rgba(251, 146, 60, 0.1),
-        inset 0 0 20px rgba(251, 146, 60, 0.05);
+        0 0 10px rgba(160, 223, 173, 0.3),
+        0 0 20px rgba(160, 223, 173, 0.1),
+        inset 0 0 20px rgba(160, 223, 173, 0.05);
     }
     50% {
       box-shadow:
-        0 0 15px rgba(251, 146, 60, 0.5),
-        0 0 30px rgba(251, 146, 60, 0.2),
-        inset 0 0 25px rgba(251, 146, 60, 0.1);
+        0 0 15px rgba(160, 223, 173, 0.5),
+        0 0 30px rgba(160, 223, 173, 0.2),
+        inset 0 0 25px rgba(160, 223, 173, 0.1);
     }
   }
 
   /* Retro pixel-style text shadow on headings */
   .konami-code h2 {
     text-shadow:
-      2px 2px 0 rgba(251, 146, 60, 0.3),
+      2px 2px 0 rgba(160, 223, 173, 0.3),
       -1px -1px 0 rgba(0, 0, 0, 0.5) !important;
   }
 
   /* Glowing buttons in konami mode */
   .konami-code .btn-primary,
   .konami-code .btn-secondary {
-    box-shadow: 0 0 10px rgba(251, 146, 60, 0.4) !important;
+    box-shadow: 0 0 10px rgba(160, 223, 173, 0.4) !important;
   }
 
   .konami-code .btn-primary:hover,
   .konami-code .btn-secondary:hover {
-    box-shadow: 0 0 20px rgba(251, 146, 60, 0.6) !important;
+    box-shadow: 0 0 20px rgba(160, 223, 173, 0.6) !important;
   }
 
   .invert {
@@ -815,14 +782,14 @@ onMounted(() => {
     justify-content: center;
     width: 48px;
     height: 48px;
-    background: linear-gradient(135deg, rgba(251, 146, 60, 0.3), rgba(251, 146, 60, 0.1));
-    border: 2px solid rgba(251, 146, 60, 0.6);
+    background: linear-gradient(135deg, rgba(160, 223, 173, 0.3), rgba(160, 223, 173, 0.1));
+    border: 2px solid rgba(160, 223, 173, 0.6);
     border-radius: 8px;
-    color: rgb(251, 146, 60);
+    color: rgb(160, 223, 173);
     font-weight: bold;
     font-size: 20px;
-    box-shadow: 0 0 20px rgba(251, 146, 60, 0.4), inset 0 0 10px rgba(251, 146, 60, 0.1);
-    text-shadow: 0 0 10px rgba(251, 146, 60, 0.6);
+    box-shadow: 0 0 20px rgba(160, 223, 173, 0.4), inset 0 0 10px rgba(160, 223, 173, 0.1);
+    text-shadow: 0 0 10px rgba(160, 223, 173, 0.6);
   }
 
   .key-display.key-failed {

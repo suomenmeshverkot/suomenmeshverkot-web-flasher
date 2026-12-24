@@ -178,7 +178,7 @@ watch(
 .release-notes-box :deep(li) { margin: 0.25rem 0; }
 
 .release-notes-box :deep(a) {
-  color: var(--accent, #fb923c);
+  color: var(--accent, #a0dfad);
   text-decoration: underline;
 }
 
@@ -205,7 +205,7 @@ watch(
 
 /* Only real `> ...` blockquotes in the source get the accent bar. */
 .release-notes-box :deep(blockquote) {
-  border-left: 4px solid var(--accent, #fb923c);
+  border-left: 4px solid var(--accent, #a0dfad);
   padding: 0.5rem 1rem;
   margin: 1rem 0;
 }

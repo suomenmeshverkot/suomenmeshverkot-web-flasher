@@ -69,8 +69,8 @@ export function getDeviceBadge(target?: string | null): DeviceBadgeInfo | null {
 }
 
 /**
- * Returns the theme-aware unknown device icon path.
+ * Returns the unknown device icon path.
  */
-export function getUnknownDeviceIcon(isDark = true): string {
-  return isDark ? 'img/devices/unknown-new.svg' : 'img/devices/unknown-new-light.svg'
+export function getUnknownDeviceIcon(): string {
+  return 'img/devices/unknown-new.svg'
 }

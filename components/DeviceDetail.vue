@@ -110,7 +110,7 @@
     >
       <img
         class="w-24 h-24 sm:w-32 sm:h-32 object-contain"
-        :src="withBase(getUnknownDeviceIcon(themeStore.isDark))"
+        :src="withBase(getUnknownDeviceIcon())"
         :alt="props.device.displayName"
       >
     </div>
@@ -145,7 +145,6 @@ import { deviceTier } from '~/utils/deviceTier'
 import { isUnsupportedDevice } from '~/utils/unsupportedDevices'
 import { getDeviceBadge, getUnknownDeviceIcon } from '~/utils/deviceIcon'
 import { useFirmwareStore } from '../stores/firmwareStore'
-import { useThemeStore } from '../stores/themeStore'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -181,8 +180,6 @@ const tierLabel = computed(() => {
   return t('device.diy_devices')
 })
 
-const themeStore = useThemeStore()
-
 const badgeInfo = computed(() => {
   return getDeviceBadge(props.device.platformioTarget || props.device.variantName)
 })
@@ -199,7 +196,7 @@ const deviceImages = computed(() => {
 
 const onImageError = (event: Event) => {
   const target = event.target as HTMLImageElement
-  target.src = withBase(getUnknownDeviceIcon(themeStore.isDark))
+  target.src = withBase(getUnknownDeviceIcon())
 }
 
 const deviceUrl = computed(() => {

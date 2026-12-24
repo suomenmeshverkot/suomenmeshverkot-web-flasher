@@ -60,8 +60,7 @@ describe('deviceIcon utils', () => {
     expect(getDeviceBadge(null)).toBeNull()
   })
 
-  it('returns theme-aware unknown device icon paths', () => {
-    expect(getUnknownDeviceIcon(true)).toBe('img/devices/unknown-new.svg')
-    expect(getUnknownDeviceIcon(false)).toBe('img/devices/unknown-new-light.svg')
+  it('returns the unknown device icon path', () => {
+    expect(getUnknownDeviceIcon()).toBe('img/devices/unknown-new.svg')
   })
 })

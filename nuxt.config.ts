@@ -27,6 +27,10 @@ export default defineNuxtConfig({
     baseURL: process.env.NUXT_APP_BASE_URL || '/',
     head: {
       title: "SuomenMeshVerkot Flasher",
+      // Dark-only UI: Tailwind's dark: variants key off the class, the theme
+      // tokens in main.css off data-theme.
+      htmlAttrs: { 'class': 'dark', 'data-theme': 'dark' },
+      meta: [{ name: 'theme-color', content: '#071714' }],
       script: process.env.COOKIEYES_CLIENT_ID
         ? [
             {

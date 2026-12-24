@@ -209,8 +209,8 @@ const saveToFile = () => {
 .loader {
   width: 50px;
   height: 50px;
-  border: 4px solid rgba(251, 146, 60, 0.2);
-  border-top-color: #FB923C;
+  border: 4px solid rgba(160, 223, 173, 0.2);
+  border-top-color: #A0DFAD;
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }

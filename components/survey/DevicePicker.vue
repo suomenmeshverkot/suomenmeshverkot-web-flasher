@@ -95,7 +95,6 @@
 import { computed, ref } from 'vue'
 
 import { DEVICE_OPTIONS, DEVICE_VENDORS, type DeviceOption } from './devices.generated'
-import { useThemeStore } from '../../stores/themeStore'
 
 const props = defineProps<{
   selected: string[]
@@ -108,7 +107,6 @@ const emit = defineEmits<{
 /** Must match the `other` option code declared for q_devices in schema.ts. */
 const OTHER_CODE = 'other'
 
-const themeStore = useThemeStore()
 const query = ref('')
 const vendor = ref<string | null>(null)
 
@@ -133,12 +131,10 @@ const filtered = computed(() => {
 })
 
 // Some boards ship no artwork; fall back to the same placeholder the
-// flasher uses, which has a light-mode variant.
+// flasher uses.
 function imageFor(device: DeviceOption): string {
   if (device.image) return `/img/devices/${device.image}`
-  return themeStore.isDark
-    ? '/img/devices/unknown-new.svg'
-    : '/img/devices/unknown-new-light.svg'
+  return '/img/devices/unknown-new.svg'
 }
 
 const selected = computed(() => props.selected)

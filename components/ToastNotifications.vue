@@ -130,12 +130,12 @@ function reloadPage() {
 
 /* Custom focus ring for meshtastic theme */
 .focus\:ring-meshtastic:focus {
-  --tw-ring-color: #FB923C;
+  --tw-ring-color: #A0DFAD;
 }
 
 /* Meshtastic text color */
 .text-meshtastic {
-  color: #FB923C;
+  color: #A0DFAD;
 }
 
 /* Toast container positioning */
